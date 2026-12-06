@@ -65,11 +65,7 @@ function mapHotbar(itm){
 		(count%10) + 
 		"<div class='item itemslot'>";
 		if(itm["netId"]!=0){
-			if(itm["netId"]<5456){
-				pageHotbar=pageHotbar+"<img style='max-width:50px; max-height:64px' src='https://tinvapi.dark-gaming.com/item_image/"+itm["netId"]+"'>";
-			}else{
-				pageHotbar=pageHotbar+"<img style='max-width:50px; max-height:64px' src='assets/itm/Item_"+itm["netId"]+".png'>";
-			}
+			pageHotbar=pageHotbar+"<img style='max-width:50px; max-height:64px' src='assets/itm/Item_"+itm["netId"]+".png'>";
 		}
 		pageHotbar=pageHotbar+"</div>"+
 		"<div align='right'>"+itm["stack"] +"</div>"+
@@ -80,16 +76,10 @@ function mapHotbar(itm){
 
 function mapBuffs(buff){
 	if(buff!=0){
-	if(buff<355){//1.4.5 buffs start at 355
-	var pageBuffs = "<div class='buffs'>"+
-		"<img style='width:30px' src='https://tinvapi.dark-gaming.com/buff_image/"+buff+"'>"+
-		"</div>";
-	}else{
 	//console.log("FAILED https://tinvapi.dark-gaming.com/buff_image/"+buff);
 	var pageBuffs = "<div class='buffs'>"+
 		"<img style='width:30px' src='assets/bff/Buff_"+buff+".png'>"+
 		"</div>";
-	}
 	pageHeader=pageHeader+pageBuffs;
 	}
 	return;
@@ -126,7 +116,7 @@ function mapData(plr,mainPage){
 	const newContainer = document.createElement("plrDiv"); //a place to fill everything we are gonna write
 	//Writting manually the html
 	pageHeader = "<div class='container player'>"+
-	"<img src='https://tinvapi.dark-gaming.com/item_image/"+headItem[0]+"'/>"+
+	"<img src='assets/itm/Item_"+headItem[0]+".png'/>"+
 	plr["nickname"]+" &nbsp;&nbsp;♥"+plr["health"]+"/"+plr["maxHealthWithBuffs"]+" &nbsp;&nbsp;★"+plr["mana"]+"/"+plr["maxManaWithBuffs"]+" &nbsp;&nbsp;Registered on :"+ plr["registered"]+ "&nbsp;&nbsp;<button class='seeInvbtn' value="+tinvURL+loadTo+"/"+nickName+" onclick='buildInventory(this)'>View Inventory</button>"+
 	"<br>"+
 	"<div class='container hotbar'>";
@@ -350,12 +340,7 @@ function mapInv(invData){//for inv format specifically
 		"&nbsp;" + 
 		"<div class='item itemslotsmall'>";
 		if(invData["netId"]!=0){
-		
-			if(invData["netId"]<5456){
-			pageInventory=pageInventory+"<img style='max-width:26px;max-height:50px' src='https://tinvapi.dark-gaming.com/item_image/"+invData["netId"]+"'>";
-			}else{
 			pageInventory=pageInventory+"<img style='max-width:26px;max-height:50px' src='assets/itm/Item_"+invData["netId"]+".png'>";
-			}
 		}
 		pageInventory=pageInventory+"</div>"+
 		"<div align='right'>"+invData["stack"] +"</div>"+
@@ -368,7 +353,7 @@ function mapInv(invData){//for inv format specifically
 		"<div class='slotid'>"+
 		"<div class='item coinAmmoSlot'>";
 		if(invData["netId"]!=0){
-			pageHeader=pageHeader+"<img style='width:18px' src='https://tinvapi.dark-gaming.com/item_image/"+invData["netId"]+"'>";
+			pageHeader=pageHeader+"<img style='width:18px' src='assets/itm/Item_"+invData["netId"]+".png'>";
 		}
 		pageHeader=pageHeader+"</div>"+
 		"<div align='right'>"+invData["stack"] +"</div>"+
@@ -378,7 +363,7 @@ function mapInv(invData){//for inv format specifically
 		pageInventory="<div class='slotid'>"+
 		"<div class='item coinAmmoSlot'>";
 		if(invData["netId"]!=0){
-			pageInventory=pageInventory+"<img style='width:18px' src='https://tinvapi.dark-gaming.com/item_image/"+invData["netId"]+"'>";
+			pageInventory=pageInventory+"<img style='width:18px' src='assets/itm/Item_"+invData["netId"]+".png'>";
 		}
 		pageInventory=pageInventory+"</div>"+
 		"<div align='right'>"+invData["stack"] +"</div>"+
@@ -394,11 +379,7 @@ function mapStorage(invData){//only shows stack number
 		"&nbsp;" + 
 		"<div class='item itemslotsmall'>";
 		if(invData["netId"]!=0){
-			if(invData["netId"]<5456){
-				pageInventory=pageInventory+"<img style='width:26px;max-height:50px' src='https://tinvapi.dark-gaming.com/item_image/"+invData["netId"]+"'>";
-			}else{
 			pageInventory=pageInventory+"<img style='max-width:26px;max-height:50px' src='assets/itm/Item_"+invData["netId"]+".png'>";
-			}
 		}
 		pageInventory=pageInventory+"</div>"+
 		"<div align='right'>"+invData["stack"] +"</div>"+
@@ -411,11 +392,7 @@ function mapEquipment(invData){//Hides stack number
 	var pageInventory ="<div class='slotid'>"+
 		"<div class='item itemslotEquip'>";
 		if(invData["netId"]!=0){
-			if(invData["netId"]<5456){
-			pageInventory=pageInventory+"<img style='width:26px;max-height:50px;' src='https://tinvapi.dark-gaming.com/item_image/"+invData["netId"]+"'>";
-			}else{
 			pageInventory=pageInventory+"<img style='max-width:26px;max-height:50px' src='assets/itm/Item_"+invData["netId"]+".png'>";
-			}
 		}
 		pageInventory=pageInventory+"</div>"+
 		"<div align='right'></div>"+
@@ -847,7 +824,7 @@ body {
 <!--<button class="tsngBtn" id="toggle" onclick="doTrolling()">Nothing here</button>-->
 &nbsp Survival Tinv is still down, but now the button is there<!--&nbsp;See a player's Inv. who is offline (Survival) :--> 
 <!--<input type="Text" value="Player's name" id="SearchFor" style="display:show;"/><button onclick="buildTinvURL()">Search</button>-->
-<smth class="changelog" style="float:right;"> V1.5.3<span class="changes">- Modified some sprites that had spritesheets<br> to make them display correctly<br>- Missing images (1.4.6) are loaded from <br> project storage<br>- Removed cheats detection>due to new PvP <br>manager update<br>- Minor visual fixes again<br>- A new branch is downloable on the<br>project page, that reads all images from local<br>storage to reduce causing lag to DG</span></smth>
+<smth class="changelog" style="float:right;"> VLocal-1.5.3<span class="changes">- Modified some sprites that had spritesheets<br> to make them display correctly<br>- Removed cheats detection due to new PvP <br>manager update<br>- Minor visual fixes again</span></smth>
 
 <br>
 <br>
